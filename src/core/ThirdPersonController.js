@@ -64,11 +64,11 @@ export class ThirdPersonController {
       // camera together, keeping the camera behind the character.
       this.charYaw -= dx * ROTATE_SPEED;
       this.cameraYaw -= dx * ROTATE_SPEED;
-      this.cameraPitch = clampPitch(this.cameraPitch - dy * ROTATE_SPEED);
+      this.cameraPitch = clampPitch(this.cameraPitch + dy * ROTATE_SPEED);
     } else if (this.input.leftDown) {
       // Left button orbits the camera only; the character keeps its facing.
       this.cameraYaw -= dx * ROTATE_SPEED;
-      this.cameraPitch = clampPitch(this.cameraPitch - dy * ROTATE_SPEED);
+      this.cameraPitch = clampPitch(this.cameraPitch + dy * ROTATE_SPEED);
     }
   }
 
@@ -99,7 +99,12 @@ export class ThirdPersonController {
     let forward = 0;
     if (input.isDown('KeyW') || input.isDown('ArrowUp')) forward += 1;
     if (input.isDown('KeyS') || input.isDown('ArrowDown')) forward -= 1;
-    if (input.bothButtons) forward = 1; // both mouse buttons = auto-run
+    if (input.bothButtons) {
+      // Both mouse buttons: snap the character to face the camera, then run
+      // forward (away from the camera).
+      forward = 1;
+      this.charYaw = this.cameraYaw;
+    }
 
     let strafe = 0;
     if (input.isDown('KeyQ')) strafe -= 1;
