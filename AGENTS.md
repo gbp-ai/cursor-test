@@ -30,8 +30,16 @@ There is a single service: the Vite dev server.
 
 - The dev server uses `setAnimationLoop`, so rendering only runs while the tab is
   focused/visible — a headless or backgrounded browser may not advance frames.
-- The game canvas fills the window and reads `window.innerWidth/innerHeight` on
-  load and resize; when testing in a small/headless viewport the scene still
-  renders but framing differs.
-- Movement/jump keys (`WASD`, arrows, `Space`) call `preventDefault()`, so the
-  page will not scroll while playing — this is intentional.
+- Screen-recording the WebGL canvas in this VM is unreliable (the recorder tends
+  to capture a stale/frozen frame even though the live scene animates). Prefer
+  computer-use screenshots (which capture live frames) and/or console-driven
+  numeric checks via `window.__game` for evidence of movement.
+- `window.__game` (the `Game` instance) is exposed in dev only. It's handy for
+  scripted verification, e.g. set `__game.input.leftDown/rightDown` or add
+  `'Space'` to `__game.input.keys` and read back `__game.controller`/
+  `__game.player.position`.
+- Movement keys (`WASD`, `QE`, arrows, `Space`) call `preventDefault()`, and
+  right-click `contextmenu` is suppressed on the canvas so right-drag can steer —
+  both are intentional.
+- Character/camera control lives in `core/ThirdPersonController.js`; terrain
+  height is analytic via `entities/Terrain.js#getHeightAt` (no raycasting).
