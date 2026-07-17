@@ -11,7 +11,8 @@ export class Collectible {
       new THREE.BoxGeometry(0.6, 0.6, 0.6),
       new THREE.MeshStandardMaterial({
         color: 0xffd54a,
-        emissive: 0x5a4300,
+        emissive: 0xffb300,
+        emissiveIntensity: 0.6,
         roughness: 0.3,
         metalness: 0.6,
       }),
@@ -26,7 +27,9 @@ export class Collectible {
   }
 
   respawn() {
-    const b = this.bounds - 1;
+    // Keep pickups near the centre of the arena so they stay within the
+    // camera's view and don't get lost against the fog at the far edges.
+    const b = Math.min(this.bounds - 1, 9);
     this.mesh.position.set(
       THREE.MathUtils.randFloatSpread(2 * b),
       0.6,

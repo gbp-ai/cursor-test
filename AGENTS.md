@@ -14,6 +14,18 @@ There is a single service: the Vite dev server.
 - Lint: `npm run lint` &middot; Build: `npm run build` &middot; Preview built
   output: `npm run preview`. See `README.md` / `package.json` for the full list.
 
+### Deployment
+
+- CI auto-deploys to **GitHub Pages** on push to `main`/`master` via
+  `.github/workflows/deploy.yml` (uses the built-in `GITHUB_TOKEN`, no secrets).
+  Live URL: https://gbp-ai.github.io/cursor-test/
+- Because this is a *project* page (served under `/<repo>/`), the production
+  build sets Vite `base` to `/cursor-test/`. If the repo is ever renamed, update
+  `REPO_BASE` in `vite.config.js` or the deployed assets will 404.
+- `vite preview` also uses the `/cursor-test/` base (via Vite's `isPreview`), so
+  preview at `http://localhost:4173/cursor-test/`, not the root. `npm run dev`
+  stays at the root.
+
 ### Non-obvious notes
 
 - The dev server uses `setAnimationLoop`, so rendering only runs while the tab is

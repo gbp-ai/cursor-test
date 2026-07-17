@@ -57,6 +57,26 @@ Then open http://localhost:5173 in a browser.
         └── HUD.js        # DOM score overlay wrapper
 ```
 
+## Deployment
+
+Every push to the default branch (`main`, or `master`) triggers the
+[`Deploy to GitHub Pages`](.github/workflows/deploy.yml) GitHub Actions workflow,
+which builds the site and publishes `dist/` to GitHub Pages.
+
+**Live URL:** https://gbp-ai.github.io/cursor-test/
+
+Notes:
+
+- The production build sets Vite's `base` to `/cursor-test/` (the repo name),
+  because project pages are served from `https://<owner>.github.io/<repo>/`.
+  Local `npm run dev` still runs at the root; `npm run preview` mirrors the
+  production sub-path.
+- The workflow uses the built-in `GITHUB_TOKEN` — no secrets or third-party
+  accounts required. It attempts to enable Pages automatically on first run.
+- One-time setup (only if the first deploy fails to enable Pages): in the repo,
+  go to **Settings → Pages → Build and deployment → Source** and select
+  **GitHub Actions**.
+
 ## Where to go next
 
 - Add more entity types under `src/entities/`.
