@@ -13,8 +13,17 @@
     <div id="app">
       <canvas id="game-canvas"></canvas>
       <div id="hud">
-        <div id="score">Score: <span id="score-value">0</span></div>
-        <div id="hint">WASD / Arrows to move &middot; Space to jump &middot; collect the gold cubes</div>
+        <div id="pos">Pos: <span id="pos-value">0, 0, 0</span></div>
+        <div id="controls">
+          <strong>Controls</strong>
+          <ul>
+            <li><b>Right-drag</b> steer character</li>
+            <li><b>Left-drag</b> orbit camera</li>
+            <li><b>Both mouse buttons</b> run forward</li>
+            <li><b>Wheel</b> zoom &middot; <b>Space</b> jump</li>
+            <li><b>W/S</b> fwd/back &middot; <b>A/D</b> turn &middot; <b>Q/E</b> strafe</li>
+          </ul>
+        </div>
       </div>
     </div>
     <script type="module" src="/src/main.js"></script>
