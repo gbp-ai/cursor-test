@@ -32,29 +32,37 @@ body,
   color: var(--hud-fg);
 }
 
-#score {
+#pos {
   position: absolute;
-  top: 20px;
-  left: 24px;
-  font-size: 28px;
-  font-weight: 700;
+  top: 18px;
+  left: 22px;
+  font-size: 16px;
+  font-weight: 600;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
 }
 
-#score-value {
+#pos-value {
   color: #ffd54a;
 }
 
-#hint {
+#controls {
   position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 14px;
-  opacity: 0.8;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: rgba(10, 16, 32, 0.55);
+  bottom: 18px;
+  left: 22px;
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(10, 16, 32, 0.5);
   backdrop-filter: blur(6px);
-  white-space: nowrap;
+}
+
+#controls strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #ffd54a;
+}
+
+#controls ul {
+  list-style: none;
 }
